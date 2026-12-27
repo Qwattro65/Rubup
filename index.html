@@ -1,0 +1,211 @@
+
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RUBUP</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#100c18;color:white;
+ font-family:Arial,sans-serif;
+ padding:18px 16px 100px;
+}
+header{
+ display:flex;justify-content:space-between;
+ align-items:center;margin:10px 0 25px;
+}
+.logo{font-size:29px;font-weight:900;color:#ad7aff}
+.balance{
+ background:#241a35;border:1px solid #493064;
+ padding:11px 14px;border-radius:13px;color:#d4b5ff;
+}
+.page{display:none;animation:show .25s}
+.page.active{display:block}
+@keyframes show{
+ from{opacity:0;transform:translateY(8px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.banner{
+ background:linear-gradient(130deg,#512b86,#211633);
+ border:1px solid #7446a9;border-radius:22px;
+ padding:23px;margin-bottom:25px;
+}
+.banner small{color:#d4b4ff}
+.banner h2{font-size:25px;margin:12px 0}
+.banner p{color:#c9b9d9;font-size:13px;line-height:1.5}
+.title{font-size:19px;margin:23px 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{
+ background:linear-gradient(145deg,#241b33,#191421);
+ border:1px solid #382849;border-radius:18px;
+ padding:17px;min-height:130px;cursor:pointer;
+}
+.card:active{transform:scale(.97)}
+.emoji{font-size:32px;margin-bottom:13px}
+.card b{font-size:15px}
+.card p{font-size:12px;color:#aaa0ba;margin-top:7px}
+.item{
+ display:flex;align-items:center;gap:14px;
+ background:#21182e;border:1px solid #39294c;
+ border-radius:16px;padding:17px;margin-bottom:12px;
+}
+.item .emoji{margin:0}
+.item small{color:#aaa0ba}
+.action{
+ width:100%;border:0;border-radius:13px;
+ background:#9862ed;color:white;
+ padding:14px;font-weight:bold;margin-top:15px;
+}
+.panel{
+ background:#21182e;border:1px solid #39294c;
+ padding:19px;border-radius:17px;margin-top:12px;
+}
+.nav{
+ position:fixed;bottom:10px;left:10px;right:10px;
+ background:#211a30;border:1px solid #493363;
+ border-radius:19px;padding:12px 3px;
+ display:flex;justify-content:space-around;z-index:5;
+}
+.nav button{
+ background:none;border:0;color:#998ba8;
+ font-size:10px;display:flex;flex-direction:column;
+ align-items:center;gap:5px;flex:1;
+}
+.nav button span{font-size:21px}
+.nav button.active{color:#c49aff}
+.muted{color:#a99bb9;font-size:13px;line-height:1.5}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">RUBUP.</div>
+ <div class="balance">⭐ <span id="balance">0</span></div>
+</header>
+
+<!-- HOME -->
+<section class="page active" id="home">
+ <div class="banner">
+  <small>✦ RUBUP COMMUNITY</small>
+  <h2>Твоя коллекция<br>начинается здесь</h2>
+  <p>Исследуй каталог, собирай подарки и открывай достижения.</p>
+  <button class="action" onclick="go('gifts')">Открыть каталог →</button>
+ </div>
+ <h2 class="title">Популярные разделы</h2>
+ <div class="grid">
+  <div class="card" onclick="go('gifts')">
+   <div class="emoji">🎁</div><b>Подарки</b>
+   <p>Каталог коллекции</p>
+  </div>
+  <div class="card" onclick="go('games')">
+   <div class="emoji">🎡</div><b>Рулетки</b>
+   <p>Бесплатный деморежим</p>
+  </div>
+  <div class="card" onclick="go('tasks')">
+   <div class="emoji">⚡</div><b>Задания</b>
+   <p>Твои достижения</p>
+  </div>
+  <div class="card" onclick="go('profile')">
+   <div class="emoji">👤</div><b>Профиль</b>
+   <p>Личная страница</p>
+  </div>
+ </div>
+</section>
+
+<!-- GIFTS -->
+<section class="page" id="gifts">
+ <h2 class="title">🎁 Каталог подарков</h2>
+ <p class="muted">Витрина демонстрационных коллекционных предметов.</p>
+ <div class="item"><div class="emoji">🧸</div><div><b>Мишка</b><br><small>Коллекция RUBUP</small></div></div>
+ <div class="item"><div class="emoji">🌹</div><div><b>Роза</b><br><small>Коллекция RUBUP</small></div></div>
+ <div class="item"><div class="emoji">💎</div><div><b>Кристалл</b><br><small>Коллекция RUBUP</small></div></div>
+ <div class="item"><div class="emoji">🚀</div><div><b>Ракета</b><br><small>Коллекция RUBUP</small></div></div>
+</section>
+
+<!-- GAMES -->
+<section class="page" id="games">
+ <h2 class="title">🎡 Рулетки</h2>
+ <div class="panel">
+  <div style="font-size:65px;text-align:center">🎁</div>
+  <h2 style="text-align:center;margin:12px">RUBUP DEMO</h2>
+  <p class="muted" style="text-align:center">Бесплатная демонстрационная прокрутка. Без ставок и денежных призов.</p>
+  <button class="action" onclick="spin()">Запустить демо</button>
+  <h2 id="result" style="text-align:center;margin-top:18px">Готов к запуску?</h2>
+ </div>
+</section>
+
+<!-- TASKS -->
+<section class="page" id="tasks">
+ <h2 class="title">⚡ Задания</h2>
+ <div class="item"><div class="emoji">👋</div><div><b>Добро пожаловать</b><br><small>Изучи приложение</small></div></div>
+ <div class="item"><div class="emoji">🎁</div><div><b>Посети каталог</b><br><small>Посмотри подарки</small></div></div>
+ <div class="item"><div class="emoji">👤</div><div><b>Открой профиль</b><br><small>Посмотри статистику</small></div></div>
+</section>
+
+<!-- PROFILE -->
+<section class="page" id="profile">
+ <h2 class="title">👤 Мой профиль</h2>
+ <div class="panel" style="text-align:center">
+  <div style="font-size:55px">👤</div>
+  <h2 id="username" style="margin:12px">Гость RUBUP</h2>
+  <p class="muted">Участник сообщества</p>
+ </div>
+ <div class="panel">
+  <b>⭐ Баланс: <span id="profileBalance">0</span></b>
+  <p class="muted" style="margin-top:10px">Демонстрационные баллы не имеют денежной стоимости.</p>
+ </div>
+</section>
+
+<nav class="nav">
+ <button class="active" onclick="go('home',this)"><span>⌂</span>Главная</button>
+ <button onclick="go('gifts',this)"><span>🎁</span>Подарки</button>
+ <button onclick="go('games',this)"><span>🎡</span>Игры</button>
+ <button onclick="go('tasks',this)"><span>⚡</span>Задания</button>
+ <button onclick="go('profile',this)"><span>👤</span>Профиль</button>
+</nav>
+
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();}
+
+function go(id,button){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+ if(button)button.classList.add('active');
+ else{
+  const ids=['home','gifts','games','tasks','profile'];
+  document.querySelectorAll('.nav button')[ids.indexOf(id)]?.classList.add('active');
+ }
+ window.scrollTo(0,0);
+}
+
+const prizes=['🎁 Мишка','🌹 Роза','💎 Кристалл','🚀 Ракета','⭐ Звезда'];
+let spinning=false;
+function spin(){
+ if(spinning)return;
+ spinning=true;
+ const result=document.getElementById('result');
+ let count=0;
+ const timer=setInterval(()=>{
+  result.textContent=prizes[Math.floor(Math.random()*prizes.length)];
+  count++;
+  if(count>=15){
+   clearInterval(timer);
+   result.textContent='✨ '+prizes[Math.floor(Math.random()*prizes.length)];
+   spinning=false;
+  }
+ },120);
+}
+
+const user=tg?.initDataUnsafe?.user;
+if(user){
+ document.getElementById('username').textContent=user.first_name||'Пользователь';
+}
+</script>
+</body>
+</html>
