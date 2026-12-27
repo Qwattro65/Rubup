@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -78,6 +77,97 @@ header{
 .nav button span{font-size:21px}
 .nav button.active{color:#c49aff}
 .muted{color:#a99bb9;font-size:13px;line-height:1.5}
+/* RUBUP NFT COLLECTIONS */
+
+.collection{
+ background:linear-gradient(145deg,#29203c,#171220);
+ border:1px solid #49345f;
+ border-radius:22px;
+ padding:16px;
+ margin-bottom:16px;
+ overflow:hidden;
+ position:relative;
+}
+
+.collection.pepe{
+ border-color:#7952aa;
+ background:linear-gradient(135deg,#38204f,#171220);
+}
+
+.collection.bunny{
+ border-color:#397d87;
+ background:linear-gradient(135deg,#193b42,#171220);
+}
+
+.collection.cap{
+ border-color:#98763d;
+ background:linear-gradient(135deg,#49351c,#171220);
+}
+
+.collection-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:14px;
+}
+
+.collection-name{
+ font-size:17px;
+ font-weight:900;
+}
+
+.collection-tag{
+ font-size:10px;
+ color:#d9baff;
+ background:#ffffff12;
+ padding:7px 10px;
+ border-radius:9px;
+}
+
+.gift-strip{
+ display:flex;
+ gap:12px;
+ overflow-x:auto;
+ padding:8px 2px 14px;
+ scrollbar-width:none;
+}
+
+.gift-strip::-webkit-scrollbar{
+ display:none;
+}
+
+.gift{
+ min-width:100px;
+ height:110px;
+ border-radius:16px;
+ background:#ffffff0c;
+ border:1px solid #ffffff18;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:8px;
+}
+
+.gift-art{
+ font-size:43px;
+ filter:drop-shadow(0 5px 12px #a56aff55);
+}
+
+.gift small{
+ color:#c5b9d4;
+ font-size:10px;
+}
+
+.collection-button{
+ width:100%;
+ border:0;
+ padding:13px;
+ border-radius:13px;
+ color:white;
+ font-weight:bold;
+ background:linear-gradient(90deg,#8951d8,#b16aff);
+  }
 </style>
 </head>
 <body>
@@ -87,33 +177,58 @@ header{
  <div class="balance">⭐ <span id="balance">0</span></div>
 </header>
 
-<!-- HOME -->
+<!-- HOME --> 
 <section class="page active" id="home">
- <div class="banner">
-  <small>✦ RUBUP COMMUNITY</small>
-  <h2>Твоя коллекция<br>начинается здесь</h2>
-  <p>Исследуй каталог, собирай подарки и открывай достижения.</p>
-  <button class="action" onclick="go('gifts')">Открыть каталог →</button>
- </div>
- <h2 class="title">Популярные разделы</h2>
- <div class="grid">
-  <div class="card" onclick="go('gifts')">
-   <div class="emoji">🎁</div><b>Подарки</b>
-   <p>Каталог коллекции</p>
+
+  <div class="banner">
+    <h2>Добро пожаловать в RUBUP</h2>
+    <p>Открывай бесплатные виртуальные коллекции и собирай подарки!</p>
   </div>
-  <div class="card" onclick="go('games')">
-   <div class="emoji">🎡</div><b>Рулетки</b>
-   <p>Бесплатный деморежим</p>
+
+  <div class="title">Популярные коллекции</div>
+
+  <div class="collection pepe">
+    <div class="collection-head">
+      <div class="collection-name">🐸 PLUSH PEPE</div>
+      <div class="collection-tag">LEGENDARY</div>
+    </div>
+    <div class="gift-strip">
+      <div class="gift"><div class="gift-art">🐸</div><small>Pepe</small></div>
+      <div class="gift"><div class="gift-art">🎁</div><small>Gift Box</small></div>
+      <div class="gift"><div class="gift-art">💎</div><small>Crystal</small></div>
+      <div class="gift"><div class="gift-art">👑</div><small>Crown</small></div>
+    </div>
+    <button class="collection-button" onclick="openRoulette('pepe')">Открыть демо</button>
   </div>
-  <div class="card" onclick="go('tasks')">
-   <div class="emoji">⚡</div><b>Задания</b>
-   <p>Твои достижения</p>
+
+  <div class="collection bunny">
+    <div class="collection-head">
+      <div class="collection-name">🐰 JELLY BUNNY</div>
+      <div class="collection-tag">RARE</div>
+    </div>
+    <div class="gift-strip">
+      <div class="gift"><div class="gift-art">🐰</div><small>Bunny</small></div>
+      <div class="gift"><div class="gift-art">🌸</div><small>Flower</small></div>
+      <div class="gift"><div class="gift-art">🩵</div><small>Blue Heart</small></div>
+      <div class="gift"><div class="gift-art">⭐</div><small>Star</small></div>
+    </div>
+    <button class="collection-button" onclick="openRoulette('bunny')"Открыть демо</button>
   </div>
-  <div class="card" onclick="go('profile')">
-   <div class="emoji">👤</div><b>Профиль</b>
-   <p>Личная страница</p>
+
+  <div class="collection cap">
+    <div class="collection-head">
+      <div class="collection-name">🧢 DUROV'S CAP</div>
+      <div class="collection-tag">EPIC</div>
+    </div>
+    <div class="gift-strip">
+      <div class="gift"><div class="gift-art">🧢</div><small>Cap</small></div>
+      <div class="gift"><div class="gift-art">🎩</div><small>Hat</small></div>
+      <div class="gift"><div class="gift-art">👒</div><small>Summer</small></div>
+      <div class="gift"><div class="gift-art">✨</div><small>Shine</small></div>
+    </div>
+    <button class="collection-button" onclick="openRoulette('cap')"Открыть демо</button>
   </div>
- </div>
+
 </section>
 
 <!-- GIFTS -->
@@ -124,6 +239,38 @@ header{
  <div class="item"><div class="emoji">🌹</div><div><b>Роза</b><br><small>Коллекция RUBUP</small></div></div>
  <div class="item"><div class="emoji">💎</div><div><b>Кристалл</b><br><small>Коллекция RUBUP</small></div></div>
  <div class="item"><div class="emoji">🚀</div><div><b>Ракета</b><br><small>Коллекция RUBUP</small></div></div>
+</section><!-- ROULETTE -->
+<section class="page" id="roulette">
+
+  <button class="collection-button" onclick="go('home')">
+    ← Назад
+  </button>
+
+  <h2 id="rouletteTitle" style="margin:20px 0">PLUSH PEPE</h2>
+
+  <div class="panel" style="overflow:hidden">
+    <div style="text-align:center;padding:20px">
+      <div id="rouletteItems"
+           style="display:flex;justify-content:center;gap:18px;
+           font-size:55px;transition:transform .2s">
+        🐸 🎁 💎 👑 🎁 🐸 💎
+      </div>
+    </div>
+    <div style="text-align:center;color:#bca8d4">
+      Бесплатная демонстрационная рулетка
+    </div>
+  </div>
+
+  <button class="collection-button"
+          style="margin-top:18px"
+          onclick="spinCollection()">
+    КРУТИТЬ ДЕМО
+  </button>
+
+  <h2 id="rouletteResult"
+      style="text-align:center;margin-top:25px">
+  </h2>
+
 </section>
 
 <!-- GAMES -->
@@ -184,7 +331,49 @@ function go(id,button){
  window.scrollTo(0,0);
 }
 
-const prizes=['🎁 Мишка','🌹 Роза','💎 Кристалл','🚀 Ракета','⭐ Звезда'];
+const prizes=['🎁 Мишка','🌹 Роза','💎 Кристалл','🚀 Ракета','⭐ Звезда']; function openRoulette(type){
+ const titles={
+  pepe:'🐸 PLUSH PEPE',
+  bunny:'🐰 JELLY BUNNY',
+  cap:'🧢 DUROV\\'S CAP'
+ };
+
+ document.getElementById('rouletteTitle').textContent=titles[type];
+ document.getElementById('rouletteResult').textContent='';
+ go('roulette');
+}
+
+const collectionPrizes={
+ pepe:['🐸','🎁','💎','👑','⭐'],
+ bunny:['🐰','🌸','🩵','⭐','🎀'],
+ cap:['🧢','🎩','👒','✨','🎁']
+};
+
+let collectionSpinning=false;
+
+function spinCollection(){
+ if(collectionSpinning)return;
+ collectionSpinning=true;
+
+ const type=document.getElementById('rouletteTitle').textContent.includes('BUNNY')?'bunny':
+ document.getElementById('rouletteTitle').textContent.includes('CAP')?'cap':'pepe';
+
+ const prizes=collectionPrizes[type];
+ const items=document.getElementById('rouletteItems');
+ const result=document.getElementById('rouletteResult');
+
+ let count=0;
+ const tier=setInterval(()=>{
+  items.textContent=Array.from({length:7},()=>prizes[Math.floor(Math.random()*prizes.length)]).join(' ');
+  count++;
+
+  if(count>=15){
+   clearInterval(timer);
+   result.textContent='✨ Твой виртуальный подарок: '+prizes[Math.floor(Math.random()*prizes.length)];
+   collectionSpinning=false;
+  }
+ },120);
+    }
 let spinning=false;
 function spin(){
  if(spinning)return;
@@ -209,3 +398,4 @@ if(user){
 </script>
 </body>
 </html>
+ 
