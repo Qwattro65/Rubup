@@ -363,7 +363,7 @@ function spinCollection(){
  const result=document.getElementById('rouletteResult');
 
  let count=0;
- const tier=setInterval(()=>{
+ const timer=setInterval(()=>{
   items.textContent=Array.from({length:7},()=>prizes[Math.floor(Math.random()*prizes.length)]).join(' ');
   count++;
 
@@ -398,4 +398,3 @@ if(user){
 </script>
 </body>
 </html>
- 
